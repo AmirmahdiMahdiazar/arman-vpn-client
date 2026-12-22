@@ -103,7 +103,7 @@ Arguments: `--data-dir=<path>` (overrides the above) and `--core=<path>`
 - Developer mode (Settings > General) adds the technical details: the
   connection test's stages and total, server addresses, and the Logs tab.
 - About shows the versions and checks GitHub for a newer release
-  (`githubRepo` in `lib/app_info.dart`, empty until the repository exists).
+  (`githubRepo` in `lib/app_info.dart`).
 - Country flags are the core's SVG flags (flag-icons, MIT), drawn with
   flutter_svg.
 
@@ -166,9 +166,12 @@ there with 404), for example `JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=127.0.0.1
 
 ## Languages and first run
 
-English (bundled Inter UI font), Persian (right to left, Vazirmatn font under the SIL Open Font
-License, `assets/fonts/OFL.txt`, dates in the Solar Hijri calendar),
-Chinese, and Russian. Strings are in
+Fifteen languages in all: English (bundled Inter UI font), Persian
+(right to left, Vazirmatn font under the SIL Open Font License,
+`assets/fonts/OFL.txt`, dates in the Solar Hijri calendar), Arabic,
+Azerbaijani, Bengali, Indonesian, Spanish, French, Hungarian,
+Portuguese, Russian, Turkish, Vietnamese, and Chinese in both
+simplified and traditional characters. Strings are in
 `lib/l10n/app_*.arb`; `flutter gen-l10n` (or any build) generates
 `lib/l10n/app_localizations*.dart`.
 

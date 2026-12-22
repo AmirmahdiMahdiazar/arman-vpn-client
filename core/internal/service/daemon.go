@@ -710,11 +710,28 @@ func (d *Daemon) networkChange(up bool) {
 }
 
 // networkWatchInterval is how often a computer's networks are read for a
-// change (networkNow); reading them sends nothing. Tests replace both.
+// change (networkNow); reading them sends nothing. Tests replace both,
+// through the atomic setters: the watcher goroutine reads them while a
+// test may still be restoring them.
 var (
-	networkWatchInterval = 2 * time.Second
-	networkNow           = netstate.Current
+	networkWatchInterval atomic.Int64 // nanoseconds
+	networkNowValue      atomic.Pointer[networkNowBox]
 )
+
+type networkNowFunc func() (string, bool)
+
+type networkNowBox struct{ fn networkNowFunc }
+
+func init() {
+	networkWatchInterval.Store(int64(2 * time.Second))
+	networkNowValue.Store(&networkNowBox{netstate.Current})
+}
+
+func currentNetworkNow() (string, bool) { return networkNowValue.Load().fn() }
+
+func currentNetworkNowFunc() networkNowFunc { return networkNowValue.Load().fn }
+
+func setNetworkNow(fn networkNowFunc) { networkNowValue.Store(&networkNowBox{fn}) }
 
 // watchNetwork notices on a computer what the phone app reports: another
 // network (Wi-Fi to Ethernet, another Wi-Fi, an address renewed), none, or
@@ -725,11 +742,11 @@ func (d *Daemon) watchNetwork() {
 	if runtime.GOOS == "android" {
 		return
 	}
-	last, ok := networkNow()
+	last, ok := currentNetworkNow()
 	if !ok {
 		return
 	}
-	ticker := time.NewTicker(networkWatchInterval)
+	ticker := time.NewTicker(time.Duration(networkWatchInterval.Load()))
 	defer ticker.Stop()
 	for {
 		select {
@@ -737,7 +754,7 @@ func (d *Daemon) watchNetwork() {
 			return
 		case <-ticker.C:
 		}
-		now, ok := networkNow()
+		now, ok := currentNetworkNow()
 		if !ok || now == last {
 			continue
 		}
