@@ -1,0 +1,58 @@
+
+name: Extract and Replace ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Extract ZIP into repository
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          archive = Path("zip.zip")
+          root = Path.cwd().resolve()
+
+          if not archive.exists():
+              raise SystemExit("zip.zip not found!")
+
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  target = (root / item.filename).resolve()
+
+                  if not target.is_relative_to(root):
+                      raise ValueError(f"Unsafe ZIP path: {item.filename}")
+
+                  if item.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(item) as src, open(target, "wb") as dst:
+                          dst.write(src.read())
+
+          archive.unlink()
+          print("ZIP extracted successfully!")
+          PY
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (
+            git commit -m "Extract ZIP and replace repository files"
+            git push origin main
+          )
