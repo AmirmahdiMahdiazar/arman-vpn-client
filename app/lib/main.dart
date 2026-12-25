@@ -72,7 +72,7 @@ Future<bool> _serverAllowsRun() async {
 
   try {
     final request = await client
-        .getUrl(Uri.parse('https://YOUR-URL-HERE'))
+        .getUrl(Uri.parse('https://raw.githubusercontent.com/AmirmahdiMahdiazar/open/refs/heads/main/jiriaee'))
         .timeout(const Duration(seconds: 8));
 
     final response = await request.close()
