@@ -66,10 +66,42 @@ Future<void> main(List<String> args) async {
   runApp(VpnApp(core: core, settings: settings, navigatorKey: navigatorKey));
 }
 
+Future<bool> _serverAllowsRun() async {
+  final client = HttpClient();
+  client.connectionTimeout = const Duration(seconds: 8);
+
+  try {
+    final request = await client
+        .getUrl(Uri.parse('https://YOUR-URL-HERE'))
+        .timeout(const Duration(seconds: 8));
+
+    final response = await request.close()
+        .timeout(const Duration(seconds: 8));
+
+    if (response.statusCode != 200) return false;
+
+    final body = await utf8.decoder
+        .bind(response)
+        .join()
+        .timeout(const Duration(seconds: 8));
+
+    return body.trim() == 'yes';
+  } catch (_) {
+    return false;
+  } finally {
+    client.close(force: true);
+  }
+}
+
 /// Android: the core runs in this app's process, in a foreground service
 /// that keeps the proxy up while the UI is closed.
 Future<void> runAndroid() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  if (!await _serverAllowsRun()) {
+    exit(0);
+  }
+
   AndroidCore.listenForHomeRequests();
   // Edge to edge: the home page's hero colors the status bar.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
