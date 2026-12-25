@@ -256,9 +256,8 @@ TRAY_TILE = (39, 39, 41, 255)
 
 
 def tray_icon(filled=None, dot=None):
-    """A tray icon (80 px): the symbol on a dark rounded tile, its rings
-    filled as filled maps them (index: RGB), and a dot of color dot (RGB) on
-    the last bar."""
+    """Legacy geometric tray glyph (80 px); main() currently uses the
+    repository-root logo artwork in tray() instead."""
     n = 320
     img = Image.new('RGBA', (n, n), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)

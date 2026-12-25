@@ -12,11 +12,9 @@ import (
 //go:embed appicon.ico
 var AppIconICO []byte
 
-// trayFiles are the tray icons by state, made by app/tool/app_icons.py
-// together with the app's tray icons: a disk in the state's color with the
-// logo's shield in white. Windows takes the .ico files (several sizes), the
-// other systems the 32 px .png files.
-//
+// trayFiles are the tray icons by state, made by app/tool/app_icons.py from
+// the app's logo: VPN shield artwork with a state-color indicator. Windows
+// takes the .ico files (several sizes), the other systems the 32 px .png files.
 //go:embed tray
 var trayFiles embed.FS
 
