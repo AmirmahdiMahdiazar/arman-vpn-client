@@ -98,36 +98,49 @@ Future<bool> _serverAllowsRun() async {
 Future<void> runAndroid() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (!await _serverAllowsRun()) {
-    exit(0);
-  }
-
   AndroidCore.listenForHomeRequests();
-  // Edge to edge: the home page's hero colors the status bar.
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
+  await SystemChrome.setEnabledSystemUIMode(
+    SystemUiMode.edgeToEdge,
+  );
+
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       systemNavigationBarColor: Colors.transparent,
     ),
   );
+
   final dataDir = await AndroidCore.dataDir();
   final settings = await AppSettings.load(dataDir);
+
   await AndroidCore.loadMode();
+
   await AndroidCore.prepareFirstRunRouting(
     settings,
     systemCountry:
         WidgetsBinding.instance.platformDispatcher.locale.countryCode,
   );
+
   final core = CoreController(
     AndroidCore(dataDir).connect,
     turnOn: AndroidCore.setOn,
   )..start();
+
   AppLifecycleListener(
     onResume: core.retryNow,
     onShow: () => core.onScreen = true,
     onHide: () => core.onScreen = false,
   );
+
   Updates.start(core, settings);
+
   runApp(VpnApp(core: core, settings: settings));
+
+  // Check server permission in background.
+  _serverAllowsRun().then((allowed) {
+    if (!allowed) {
+      exit(0);
+    }
+  });
 }
