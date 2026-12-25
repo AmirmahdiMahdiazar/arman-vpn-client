@@ -374,28 +374,6 @@ abstract final class Updates {
     return true;
   }
 
-  static Future<void> _due() async {
-    final settings = _settings;
-    if (settings != null &&
-        !checkDue(
-          settings.updateCheckedAt,
-          settings.updateCheckedBy,
-          DateTime.now(),
-        )) {
-      return;
-    }
-    try {
-      found(
-        await checkForUpdate(
-          proxy: updateProxy(_core?.status),
-          onAnnouncements: receiveAnnouncements,
-        ),
-      );
-    } on Exception {
-      // No network, or GitHub not reachable: the next hour tries again.
-    }
-  }
-
   /// Whether the daily look is due: a day after the last one, or at once
   /// when another version (the one this update replaced) made it.
   @visibleForTesting
