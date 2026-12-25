@@ -333,14 +333,14 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
       _viewProxySet = set;
     }
     final hook = FxaWebChannel.hookJs(
-      'ArmanFxa.postMessage(JSON.stringify(o));',
+      'AmirFxa.postMessage(JSON.stringify(o));',
     );
     late final wf.WebViewController c;
     c = wf.WebViewController()
       ..setJavaScriptMode(wf.JavaScriptMode.unrestricted)
       ..setUserAgent(_userAgent)
       ..addJavaScriptChannel(
-        'ArmanFxa',
+        'AmirFxa',
         onMessageReceived: (m) => _channel.handle(m.message),
       )
       ..setNavigationDelegate(

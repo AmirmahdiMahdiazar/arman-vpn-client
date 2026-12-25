@@ -1,4 +1,4 @@
-import 'package:arman_vpn/ui/still_when_hidden.dart';
+import 'package:amir_vpn/ui/still_when_hidden.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

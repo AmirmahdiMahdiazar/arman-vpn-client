@@ -87,8 +87,8 @@ String latestLink(String url) {
   ).firstMatch(url);
   if (match == null) return url;
   final file = match[2]!.replaceFirst(
-    RegExp(r'^Arman-VPN-\d+\.\d+\.\d+-'),
-    'Arman-VPN-',
+    RegExp(r'^Amir-VPN-\d+\.\d+\.\d+-'),
+    'Amir-VPN-',
   );
   return '${match[1]}/latest/download/$file';
 }
@@ -101,12 +101,12 @@ String apkName(String abi) =>
 String windowsName({required bool installed}) =>
     installed ? 'Windows-Setup-x64.exe' : 'Windows-x64.zip';
 
-/// The file `Arman-VPN-[name]` in the release whose page is [releaseUrl]
+/// The file `Amir-VPN-[name]` in the release whose page is [releaseUrl]
 /// (".../releases/tag/v1.2.3"). Releases after 1.0.22 carry their files
 /// under these fixed names only.
 String releaseFileUrl(String releaseUrl, String name) =>
     '${releaseUrl.replaceFirst('/releases/tag/', '/releases/download/')}'
-    '/Arman-VPN-$name';
+    '/Amir-VPN-$name';
 
 /// The APK for processor [abi] in the release whose page is [releaseUrl].
 String apkUrl(String releaseUrl, String abi) =>
@@ -195,15 +195,14 @@ abstract final class Updates {
   /// run, so a failed one waits [retryAfter] before it is asked again.
   static final _downloadsAsked = <String, DateTime>{};
 
-  /// Starts looking. [args] are the app's own (`--autostart`, `--hidden`,
-  /// `--data-dir=`), which a new version installed at the start keeps; an
-  /// install from the Update button keeps `--data-dir=`.
+  /// Initializes update actions without checking for new releases in the
+  /// background. Updates can still be checked manually from the About page.
   static void start(
     CoreController core,
     AppSettings settings, {
     List<String> args = const [],
   }) {
-    if (githubRepo.isEmpty || _timer != null) return;
+    if (githubRepo.isEmpty || _core != null) return;
     _core = core;
     _settings = settings;
     announcements.value = AnnouncementStore(settings, version: appVersion);
@@ -221,9 +220,9 @@ abstract final class Updates {
           ? Release(settings.updateVersion, settings.updateUrl)
           : releaseFromJson(settings.updateDetails);
     }
+    // No automatic startup or hourly release checks. Keep the status
+    // listener so an update explicitly requested by the user can finish.
     core.addListener(_onStatus);
-    _first = Timer(const Duration(minutes: 1), _due);
-    _timer = Timer.periodic(const Duration(hours: 1), (_) => _due());
   }
 
   /// Forgets everything, for the next test.

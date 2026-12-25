@@ -41,29 +41,29 @@ class PortableEntry {
 
   /// The entry `install.sh desktop` writes for an installed copy.
   String get installedEntry =>
-      '$dataHome/applications/com.arman.firefoxvpn.desktop';
+      '$dataHome/applications/com.amir.firefoxvpn.desktop';
 
   /// The entry of a copy the .deb or .rpm installed.
   String get packageEntry =>
-      '$systemData/applications/com.arman.firefoxvpn.desktop';
+      '$systemData/applications/com.amir.firefoxvpn.desktop';
 
-  String get entry => '$dataHome/applications/arman-vpn-portable.desktop';
+  String get entry => '$dataHome/applications/amir-vpn-portable.desktop';
 
   /// The icon outside the mount, for the menu, the autostart entry, and
   /// notifications.
-  String get icon => '$dataHome/icons/hicolor/256x256/apps/arman-vpn.png';
+  String get icon => '$dataHome/icons/hicolor/256x256/apps/amir-vpn.png';
 
   /// The entry's text.
   String get desktopFile =>
       '[Desktop Entry]\n'
       'Type=Application\n'
-      'Name=Arman VPN\n'
+      'Name=Amir VPN\n'
       "Comment=Free VPN through Mozilla's servers\n"
       'Exec=${execArg(program)}\n'
       'Icon=$icon\n'
       'Terminal=false\n'
       'Categories=Network;\n'
-      'StartupWMClass=com.arman.firefoxvpn\n';
+      'StartupWMClass=com.amir.firefoxvpn\n';
 
   /// Writes the icon and, without an installed copy's entry, the menu
   /// entry. Returns the icon's path, or null when it could not be copied.

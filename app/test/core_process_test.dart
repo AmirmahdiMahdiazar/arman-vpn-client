@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/core_process.dart';
-import 'package:arman_vpn/core/ports.dart';
+import 'package:amir_vpn/core/core_api.dart';
+import 'package:amir_vpn/core/core_process.dart';
+import 'package:amir_vpn/core/ports.dart';
 
 /// A core that runs and never answers: it listens nowhere.
 class _SilentCore implements Process {

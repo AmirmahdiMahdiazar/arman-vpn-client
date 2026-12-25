@@ -17,13 +17,13 @@ func TestAnAppImageReplacesItsFile(t *testing.T) {
 		t.Skip("Windows, Linux, and macOS only")
 	}
 	dir := t.TempDir()
-	image := filepath.Join(dir, "Arman VPN.AppImage")
+	image := filepath.Join(dir, "Amir VPN.AppImage")
 	write(t, image, "image 1.0.0")
 	write(t, filepath.Join(dir, "notes.txt"), "the user's own file")
 	old := thePackage
 	thePackage = appImagePackage(image)
 	t.Cleanup(func() { thePackage = old })
-	if got := AppDir("/tmp/.mount_x/arman-vpn/core/arman-vpn-core"); got != dir {
+	if got := AppDir("/tmp/.mount_x/amir-vpn/core/amir-vpn-core"); got != dir {
 		t.Fatalf("app folder %s", got)
 	}
 	if !strings.HasSuffix(PackageFile(), ".AppImage") || !HasApp(dir) {
@@ -67,12 +67,12 @@ func TestAnAppImageReplacesItsFile(t *testing.T) {
 // Only an AppImage passes for an AppImage's update, under any safe name.
 func TestAnAppImageTakesOnlyAnAppImage(t *testing.T) {
 	old := thePackage
-	thePackage = appImagePackage("/home/u/Apps/Arman.AppImage")
+	thePackage = appImagePackage("/home/u/Apps/Amir.AppImage")
 	t.Cleanup(func() { thePackage = old })
-	if err := validPackageName("Arman-VPN-Linux-x86_64.AppImage"); err != nil {
+	if err := validPackageName("Amir-VPN-Linux-x86_64.AppImage"); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"Arman-VPN-Linux-amd64.tar.gz", "Arman-VPN-Windows-x64.zip", "../x.AppImage"} {
+	for _, name := range []string{"Amir-VPN-Linux-amd64.tar.gz", "Amir-VPN-Windows-x64.zip", "../x.AppImage"} {
 		if validPackageName(name) == nil {
 			t.Errorf("%s passed", name)
 		}

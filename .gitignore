@@ -7,13 +7,13 @@
 *.ipa
 *.dmg
 *.msix
-/core/cmd/arman-vpn-core/arman-vpn-core
-/core/arman-vpn-core*
+/core/cmd/amir-vpn-core/amir-vpn-core
+/core/amir-vpn-core*
 # The Windows resources (icon, version) of the core and the TUN service,
-# made by the build: go generate ./cmd/arman-vpn-core ./cmd/arman-vpn-tun
-/core/cmd/arman-vpn-core/rsrc_windows_*.syso
-/core/cmd/arman-vpn-tun/rsrc_windows_*.syso
-/core/cmd/arman-vpn-tun/arman-vpn-tun
+# made by the build: go generate ./cmd/amir-vpn-core ./cmd/amir-vpn-tun
+/core/cmd/amir-vpn-core/rsrc_windows_*.syso
+/core/cmd/amir-vpn-tun/rsrc_windows_*.syso
+/core/cmd/amir-vpn-tun/amir-vpn-tun
 # Update signing keys (tools/sign) never go into the repository.
 *.signing-key
 # gomobile's output for the Android app (core.aar, core-sources.jar),

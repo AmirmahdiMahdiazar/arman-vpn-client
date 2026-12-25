@@ -170,7 +170,7 @@ def tv_banner(glyph):
         out.paste(tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)) + (255,), (0, y, w, y + 1))
     symbol = art_layer(glyph, 96, 1.0)
     font = ImageFont.truetype(os.path.join(APP, 'assets', 'fonts', 'Vazirmatn-Bold.ttf'), 34)
-    name = 'Arman VPN'
+    name = 'Amir VPN'
     draw = ImageDraw.Draw(out)
     left, top, right, bottom = draw.textbbox((0, 0), name, font=font)
     gap = 14
@@ -283,34 +283,55 @@ def save_ico(path, big):
 
 
 def tray():
-    # The app's tray.
+    """Make tray icons from the canonical app artwork, with state dots."""
+    from PIL import Image
+    source = Image.open(os.path.join(APP, '..', 'new.png')).convert('RGBA')
+
+    def brand_state(dot=None, frame=None):
+        n = 160
+        art = source.copy().crop(source.getchannel('A').getbbox())
+        scale = min(n * 0.96 / art.width, n * 0.96 / art.height)
+        wh = (max(1, round(art.width * scale)), max(1, round(art.height * scale)))
+        art = art.resize(wh, Image.LANCZOS)
+        out = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+        out.alpha_composite(art, ((n - wh[0]) // 2, (n - wh[1]) // 2))
+        d = ImageDraw.Draw(out)
+        if dot:
+            x, y, radius = 126, 126, 19
+            d.ellipse((x-radius-4, y-radius-4, x+radius+4, y+radius+4), fill=(35, 35, 38, 255))
+            d.ellipse((x-radius, y-radius, x+radius, y+radius), fill=dot + (255,))
+        elif frame is not None:
+            x, y, radius = 126, 126, 17
+            d.ellipse((x-radius-4, y-radius-4, x+radius+4, y+radius+4), fill=(35, 35, 38, 255))
+            d.ellipse((x-radius, y-radius, x+radius, y+radius), fill=(255, 255, 255, 255))
+        return out.resize((80, 80), Image.LANCZOS)
+
     app = os.path.join(APP, 'assets', 'tray')
+    os.makedirs(app, exist_ok=True)
     for old in os.listdir(app):
         os.remove(os.path.join(app, old))
     icons = {
-        'off': tray_icon(),
-        'on': tray_icon(dot=DOT_GOOD),
-        'idle': tray_icon(dot=DOT_GOOD),
-        'error': tray_icon(dot=DOT_BAD),
+        'off': brand_state(),
+        'on': brand_state(DOT_GOOD),
+        'idle': brand_state(DOT_GOOD),
+        'error': brand_state(DOT_BAD),
     }
-    # Connecting: each ring in turn, along the path.
     for frame in range(1, 5):
-        icons['busy%d' % frame] = tray_icon({frame - 1: (255, 255, 255)})
+        icons['busy%d' % frame] = brand_state(frame=frame)
     for name, big in icons.items():
         save_ico(os.path.join(app, name + '.ico'), big)
-        # Linux (AppIndicator) takes a .png; 64 px stays sharp when scaled.
         big.resize((64, 64), Image.LANCZOS).save(os.path.join(app, name + '.png'), optimize=True)
-    # The core's tray: an .ico for Windows, a 32 px .png elsewhere.
+
     folder = os.path.join(CORE, 'internal', 'desktop', 'tray')
     os.makedirs(folder, exist_ok=True)
     states = {
-        'running': tray_icon(dot=DOT_GOOD),
-        'set': tray_icon(dot=DOT_SET),
-        'running-asleep': tray_icon(dot=asleep(DOT_GOOD)),
-        'set-asleep': tray_icon(dot=asleep(DOT_SET)),
-        'waiting': tray_icon({0: (255, 255, 255)}),
-        'error': tray_icon(dot=DOT_BAD),
-        'off': tray_icon(),
+        'running': brand_state(DOT_GOOD),
+        'set': brand_state(DOT_SET),
+        'running-asleep': brand_state(asleep(DOT_GOOD)),
+        'set-asleep': brand_state(asleep(DOT_SET)),
+        'waiting': brand_state(frame=1),
+        'error': brand_state(DOT_BAD),
+        'off': brand_state(),
     }
     for name, big in states.items():
         save_ico(os.path.join(folder, name + '.ico'), big)
@@ -318,14 +339,54 @@ def tray():
 
 
 def main():
-    square = tile_art()
-    glyph = symbol(1024)
-    android(glyph)
-    tv_banner(glyph)
-    macos(glyph)
-    windows(square)
-    core(square)
-    app_logo(square)
+    # The canonical application artwork is the repository-root new.png.
+    # Keep tray state icons generated separately because they communicate connection state.
+    from PIL import Image
+    source = Image.open(os.path.join(APP, '..', 'new.png')).convert('RGBA')
+    def fitted(size, pad=0.08, monochrome=False):
+        art = source.copy()
+        if monochrome:
+            alpha = art.getchannel('A')
+            art = Image.new('RGBA', art.size, (255, 255, 255, 0))
+            art.putalpha(alpha)
+        art = art.crop(art.getchannel('A').getbbox())
+        scale = min(size * (1 - 2 * pad) / art.width, size * (1 - 2 * pad) / art.height)
+        wh = (max(1, round(art.width * scale)), max(1, round(art.height * scale)))
+        art = art.resize(wh, Image.LANCZOS)
+        out = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+        out.alpha_composite(art, ((size - wh[0]) // 2, (size - wh[1]) // 2))
+        return out
+    for dpi, k in DENSITY.items():
+        folder = os.path.join(RES, 'mipmap-' + dpi)
+        os.makedirs(folder, exist_ok=True)
+        n = round(48 * k)
+        fitted(n, 0.04).save(os.path.join(folder, 'ic_launcher.png'), optimize=True)
+        n = round(108 * k)
+        fitted(n, 0.12).save(os.path.join(folder, 'ic_launcher_foreground.png'), optimize=True)
+        Image.new('RGBA', (n, n), BLACK).save(os.path.join(folder, 'ic_launcher_background.png'), optimize=True)
+    folder = os.path.join(RES, 'drawable')
+    fitted(432, 0.12, True).save(os.path.join(folder, 'ic_launcher_monochrome_image.png'), optimize=True)
+    fitted(96, 0.08, True).save(os.path.join(folder, 'ic_stat_logo.png'), optimize=True)
+    for name in ('ic_launcher_monochrome.xml',):
+        path = os.path.join(folder, name)
+        with open(path, 'w', newline='\n') as f:
+            resource = 'ic_launcher_monochrome_image' if name == 'ic_launcher_monochrome.xml' else 'ic_stat_logo'
+            f.write('<?xml version="1.0" encoding="utf-8"?>\n<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/' + resource + '" android:gravity="center" />\n')
+    # The notification icon is a white-alpha PNG referenced directly by Android.
+    try:
+        os.remove(os.path.join(folder, 'ic_stat_logo.xml'))
+    except FileNotFoundError:
+        pass
+    # Adaptive icon declaration already points at the generated layers.
+    mac = os.path.join(APP, 'macos', 'Runner', 'Assets.xcassets', 'AppIcon.appiconset')
+    for n in MACOS_SIZES:
+        fitted(n, 0.04).save(os.path.join(mac, 'app_icon_%d.png' % n), optimize=True)
+    logo = fitted(512, 0.04)
+    logo.resize((256, 256), Image.LANCZOS).save(os.path.join(APP, 'assets', 'logo.png'), optimize=True)
+    logo.resize((512, 512), Image.LANCZOS).save(os.path.join(APP, 'linux', 'runner', 'resources', 'app_icon.png'), optimize=True)
+    logo.resize((512, 512), Image.LANCZOS).save(os.path.join(CORE, 'internal', 'service', 'web', 'icon.png'), optimize=True)
+    write_ico(os.path.join(APP, 'windows', 'runner', 'resources', 'app_icon.ico'), logo)
+    write_ico(os.path.join(CORE, 'internal', 'desktop', 'appicon.ico'), logo)
     tray()
 
 

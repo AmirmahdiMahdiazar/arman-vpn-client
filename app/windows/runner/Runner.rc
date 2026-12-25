@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Arman" "\0"
-            VALUE "FileDescription", "Arman VPN" "\0"
+            VALUE "CompanyName", "Amir" "\0"
+            VALUE "FileDescription", "Amir VPN" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "arman-vpn" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Arman" "\0"
-            VALUE "OriginalFilename", "arman-vpn.exe" "\0"
-            VALUE "ProductName", "Arman VPN" "\0"
+            VALUE "InternalName", "amir-vpn" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Amir" "\0"
+            VALUE "OriginalFilename", "amir-vpn.exe" "\0"
+            VALUE "ProductName", "Amir VPN" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

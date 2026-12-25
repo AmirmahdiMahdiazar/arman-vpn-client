@@ -42,7 +42,7 @@ func UninstallForUser(prompt string) error {
 // reportFile makes the file an elevated copy writes why it failed to, and
 // returns a function that removes it.
 func reportFile() (string, func(), error) {
-	f, err := os.CreateTemp("", "arman-vpn-tun-*.txt")
+	f, err := os.CreateTemp("", "amir-vpn-tun-*.txt")
 	if err != nil {
 		return "", nil, err
 	}

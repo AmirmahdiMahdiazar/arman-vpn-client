@@ -17,7 +17,7 @@ import (
 )
 
 // The desktop TUN mode (system_proxy.mode "tun"): the TUN service
-// (cmd/arman-vpn-tun) sends every TCP connection of the computer, and UDP
+// (cmd/amir-vpn-tun) sends every TCP connection of the computer, and UDP
 // on the ports the VPN carries, to a SOCKS5 listener of its own here, on
 // loopback with a login made for this
 // process, so that another program holding proxy.listen never receives

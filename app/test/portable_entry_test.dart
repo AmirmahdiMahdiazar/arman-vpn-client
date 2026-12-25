@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:arman_vpn/desktop/portable_entry.dart';
+import 'package:amir_vpn/desktop/portable_entry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -9,11 +9,11 @@ void main() {
 
   setUp(() {
     home = Directory.systemTemp.createTempSync('portable-entry');
-    final bundle = Directory('${home.path}/mount/arman-vpn/data')
+    final bundle = Directory('${home.path}/mount/amir-vpn/data')
       ..createSync(recursive: true);
     File('${bundle.path}/app_icon.png').writeAsBytesSync([1, 2, 3]);
     entry = PortableEntry(
-      program: '/home/u/Apps/Arman VPN.AppImage',
+      program: '/home/u/Apps/Amir VPN.AppImage',
       bundleIcon: '${bundle.path}/app_icon.png',
       dataHome: '${home.path}/share',
       systemData: '${home.path}/usr/share',
@@ -25,15 +25,15 @@ void main() {
     expect(await entry.apply(), entry.icon);
     expect(File(entry.icon).readAsBytesSync(), [1, 2, 3]);
     final text = File(entry.entry).readAsStringSync();
-    expect(text, contains('Exec="/home/u/Apps/Arman VPN.AppImage"\n'));
+    expect(text, contains('Exec="/home/u/Apps/Amir VPN.AppImage"\n'));
     expect(text, contains('Icon=${entry.icon}\n'));
-    expect(text, contains('StartupWMClass=com.arman.firefoxvpn\n'));
+    expect(text, contains('StartupWMClass=com.amir.firefoxvpn\n'));
   });
 
   test('a moved AppImage is followed at its next start', () async {
     await entry.apply();
     final moved = PortableEntry(
-      program: '/home/u/Downloads/Arman.AppImage',
+      program: '/home/u/Downloads/Amir.AppImage',
       bundleIcon: entry.bundleIcon,
       dataHome: entry.dataHome,
       systemData: entry.systemData,
@@ -41,7 +41,7 @@ void main() {
     await moved.apply();
     expect(
       File(entry.entry).readAsStringSync(),
-      contains('Exec="/home/u/Downloads/Arman.AppImage"\n'),
+      contains('Exec="/home/u/Downloads/Amir.AppImage"\n'),
     );
   });
 
@@ -65,16 +65,16 @@ void main() {
   // "Com.arman.firefoxvpn" and a cog for the window.
   test('a folder run where it was unpacked gets an entry too', () async {
     final folder = PortableEntry(
-      program: '/home/u/arman-vpn/arman-vpn',
+      program: '/home/u/amir-vpn/amir-vpn',
       bundleIcon: entry.bundleIcon,
       dataHome: entry.dataHome,
       systemData: entry.systemData,
     );
     expect(await folder.apply(), folder.icon);
     final text = File(folder.entry).readAsStringSync();
-    expect(text, contains('Exec="/home/u/arman-vpn/arman-vpn"\n'));
-    expect(text, contains('Name=Arman VPN\n'));
-    expect(text, contains('StartupWMClass=com.arman.firefoxvpn\n'));
+    expect(text, contains('Exec="/home/u/amir-vpn/amir-vpn"\n'));
+    expect(text, contains('Name=Amir VPN\n'));
+    expect(text, contains('StartupWMClass=com.amir.firefoxvpn\n'));
   });
 
   test('a path is quoted as the Exec key needs', () {

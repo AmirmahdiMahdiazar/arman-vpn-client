@@ -14,7 +14,7 @@ import (
 // signedFile writes an executable and its signature by priv.
 func signedFile(t *testing.T, data []byte, priv ed25519.PrivateKey) string {
 	t.Helper()
-	path := filepath.Join(t.TempDir(), "arman-vpn-tun.exe")
+	path := filepath.Join(t.TempDir(), "amir-vpn-tun.exe")
 	if err := os.WriteFile(path, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -73,12 +73,12 @@ func TestABuildWithoutAKeyTakesNoUpdates(t *testing.T) {
 }
 
 func TestTheSignatureOfAMacAppsExecutableIsInItsResources(t *testing.T) {
-	app := filepath.Join("Applications", "Arman VPN.app", "Contents")
+	app := filepath.Join("Applications", "Amir VPN.app", "Contents")
 	for exe, want := range map[string]string{
-		filepath.Join(app, "MacOS", "arman-vpn-tun"): filepath.Join(app, "Resources", "arman-vpn-tun.sig"),
-		filepath.Join("opt", "arman-vpn-tun", "x"):   filepath.Join("opt", "arman-vpn-tun", "x.sig"),
-		filepath.Join("core", "arman-vpn-tun.exe"):   filepath.Join("core", "arman-vpn-tun.exe.sig"),
-		filepath.Join("MacOS", "arman-vpn-tun"):      filepath.Join("MacOS", "arman-vpn-tun.sig"),
+		filepath.Join(app, "MacOS", "amir-vpn-tun"): filepath.Join(app, "Resources", "amir-vpn-tun.sig"),
+		filepath.Join("opt", "amir-vpn-tun", "x"):   filepath.Join("opt", "amir-vpn-tun", "x.sig"),
+		filepath.Join("core", "amir-vpn-tun.exe"):   filepath.Join("core", "amir-vpn-tun.exe.sig"),
+		filepath.Join("MacOS", "amir-vpn-tun"):      filepath.Join("MacOS", "amir-vpn-tun.sig"),
 	} {
 		if got := SignatureFile(exe); got != want {
 			t.Errorf("SignatureFile(%s) = %s, want %s", exe, got, want)

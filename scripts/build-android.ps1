@@ -1,4 +1,4 @@
-# Builds the Android app with its core into dist\Arman-VPN-<version>-android\:
+# Builds the Android app with its core into dist\Amir-VPN-<version>-android\:
 # one APK per ABI (arm64-v8a, armeabi-v7a, x86_64). It first binds the Go
 # core into app\android\app\libs\core.aar with gomobile, then builds the
 # Flutter app. The version is "major.minor.patch" from app\pubspec.yaml, passed
@@ -12,7 +12,7 @@
 # -Diagnostic makes a build to find out why the app closes on a phone: the
 # core also keeps its log in files and, after a run that ended without
 # stopping, shows that run's last lines (core/mobile/diagnostic.go). Its
-# APKs go to dist\Arman-VPN-<version>-android-diagnostic\.
+# APKs go to dist\Amir-VPN-<version>-android-diagnostic\.
 param([switch]$Diagnostic)
 $ErrorActionPreference = 'Stop'
 
@@ -20,7 +20,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $match = Select-String -Path "$root\app\pubspec.yaml" -Pattern '^version:\s*(\d+\.\d+\.\d+)'
 if (-not $match) { throw 'No version in app\pubspec.yaml' }
 $version = $match.Matches[0].Groups[1].Value
-$out = "$root\dist\Arman-VPN-$version-android"
+$out = "$root\dist\Amir-VPN-$version-android"
 if ($Diagnostic) { $out += "-diagnostic" }
 
 if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk" }
@@ -140,7 +140,7 @@ try {
 
 New-Item -ItemType Directory -Force $out | Out-Null
 foreach ($apk in Get-ChildItem "$root\app\build\app\outputs\flutter-apk\app-*-release.apk") {
-    $name = $apk.Name -replace '^app-', "Arman-VPN-$version-" -replace '-release', ''
+    $name = $apk.Name -replace '^app-', "Amir-VPN-$version-" -replace '-release', ''
     Copy-Item $apk.FullName (Join-Path $out $name) -Force
 }
 Get-ChildItem $out | ForEach-Object { Write-Host ("Built {0} ({1:N1} MB)" -f $_.FullName, ($_.Length / 1MB)) }
