@@ -18,7 +18,8 @@ func TestTrayIcons(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)
 		}
-		if b := img.Bounds(); b.Dx() != 32 || b.Dy() != 32 {
+		b := img.Bounds()
+		if b.Dx() != 32 || b.Dy() != 32 {
 			t.Fatalf("%s: size %v", name, b)
 		}
 		if _, _, _, a := img.At(0, 0).RGBA(); a != 0 {
