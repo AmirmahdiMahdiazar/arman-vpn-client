@@ -14,7 +14,7 @@
 # repository's sources make on their own:
 #   PROFILE_MODULE_REPO        the profile's repository, owner/name
 #   PROFILE_MODULE_KEY         a read-only deploy key for that repository
-#   PROFILE_RELAY_KEY          the key the profile is built with
+#   PROFILE_RELAY_KEY        the key the profile is built with
 name: Build
 
 on:
