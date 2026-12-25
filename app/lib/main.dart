@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-
+import 'dart:convert';
 import 'app_settings.dart';
 import 'core/android_core.dart';
 import 'core/core_api.dart';
